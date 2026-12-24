@@ -1,0 +1,11 @@
+[package]
+name = "media-demux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+media-core = { path = "../media-core" }
+
+[dev-dependencies]
+serde_json = "1"

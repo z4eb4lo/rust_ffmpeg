@@ -1,0 +1,15 @@
+[package]
+name = "media-python"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "_rustmedia"
+crate-type = ["cdylib"]
+
+[dependencies]
+media-core = { path = "../media-core" }
+media-decode = { path = "../media-decode" }
+media-pipeline = { path = "../media-pipeline" }
+pyo3 = { version = "0.23", features = ["extension-module"] }

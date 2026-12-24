@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "rustmedia"
+version = "0.1.0"
+description = "RustMedia engine for pipeline: cached metadata + byte-compatible FFmpeg decoding"
+requires-python = ">=3.9"
+
+[tool.maturin]
+manifest-path = "crates/media-python/Cargo.toml"
+module-name = "rustmedia._rustmedia"
+python-source = "python"
+features = ["pyo3/extension-module"]

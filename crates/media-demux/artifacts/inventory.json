@@ -1,0 +1,2557 @@
+[
+    {
+        "path":  "bench/videos/0d9738b8760e117e.mp4",
+        "dataset":  "bench10",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/241f6d324dd2cda3.mp4",
+        "dataset":  "bench10",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/2c6fb645ec752d08.mp4",
+        "dataset":  "bench10",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/31093255e2ab6ef6.mp4",
+        "dataset":  "bench10",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3b34003140d32252.mp4",
+        "dataset":  "bench10",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5f67353ff4ad0aff.mp4",
+        "dataset":  "bench10",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/68f58f6e61ee85e9.mp4",
+        "dataset":  "bench10",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/7b086d2c84283082.mp4",
+        "dataset":  "bench10",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/bd701afe2e5fe25b.mp4",
+        "dataset":  "bench10",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f14c0ca22292e993.mp4",
+        "dataset":  "bench10",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/002b766f0f5e53a5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/00a91511d0fce98d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/00e9caaf9acb1b0e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/01135e67a75fd377.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/025278ed8360b4af.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/029557380f70604c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/02d593174e80a5c6.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/036b07395ac383c0.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0386b1696fbdf875.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0425aaefaf9d22e9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0560c9c3588e6008.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/06ea47ab3b2b6c58.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/07917950c9432e7f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/087bb0b6e261fc4b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/08d373cae06c43a3.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/08f6b3bb365f4ebb.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/096f4e1bac77c4a3.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/0a87231a0a9d1b65.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0b0113e2a7953cbc.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0b25aaddc32bfa3e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0b4b0c8f00115d72.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0cd22b00f7413dea.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0d9738b8760e117e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0dfcc59fe5384520.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0e0cf33adefd4532.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0ec4596adea6707f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0f2f5af3922b91d8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0f5da42c9e13a787.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/0fdbf6464d3eccb4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/10530455b1ab6aba.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/11903f6fbf8207e2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/11ce699e17ee935b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/11dc3d1cfef22297.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/13040ad2ed18bb50.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/139c30bc1d90d905.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/13fab0887d8aa6a7.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/141bf157e0eb5ebf.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/14909fce85e0b444.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/14aeefe95bc55a63.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/14bbfa3186e2731d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/14c6cde2bd35d644.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/15479319c8e7ab9a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/15741739414d31d2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/1646f638ef4a89e9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/1661ed216e90225d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/173450d81e5d125e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/17ad91533218041c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/17e9615fdd93c278.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/180dd558b281e16c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/181e9250693a651d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/1837916bac14e65a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/1855bc03f6635269.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/18b5f03d756aaf84.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/18c5a3d5fe133c5e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/18e8212f6644faf8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/19537b1a27811bdd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/1992c4daae06c981.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/1a8664f099c2344c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/1a951db6097e9533.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/1bbc7d8142d78db7.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/1bbedadfaf718076.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/1c416aee012aee22.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/1c550ddce9d2c094.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/1d2f630fb5d704cd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/1e5fc516cf3643ad.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/1f0b0bb0441fa754.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/202b860a9bfdeb57.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/2080e312be20e110.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/20953f58ec073d90.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/20d281ba16bd0fe2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/20ebceb7bd7a5074.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/211fa9de97d30cb0.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/21fcf7562f00b03d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/223599aa1b5b3018.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/228672badc5c7443.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/22ac0fbbb06fca7e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/231fb661c08615c1.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/236986c524cdf090.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/23bd874d8ffcdde5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/23d11efe0499f783.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/23dc7f6afd742d8e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/241f6d324dd2cda3.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/25474dd719654919.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/2571c87034b6b0be.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/25e6cd3299e2e721.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/264074c1a1cbf790.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/265b02309146345a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/26d7834f9d44452a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/26ea88c2fba2587a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/270f45ff9f27c136.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/27cedf4084ee2cfd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/27f828956f1265d1.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/298ff37a6d6beb7c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/29ebe51031dfb6a9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/2b43d3aef7192766.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/2b8f9798c0d66b1f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/2c392f97d368ebca.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/2c6fb645ec752d08.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/2d7618658c481870.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/2d767a433c303d3c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/2e042b45908b441a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/2e0e9e927ede1e43.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/2eb524d289c70c28.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3073421fbad9c98b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/310729177a00fa2d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/31093255e2ab6ef6.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3136a2a66967b81b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/32041b02ef662bce.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/33de2ffde58e0919.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3418d01955d0dd1a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3527d18ef39a8ec1.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/358ebc4ed7e688ae.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/35a21895c8625083.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/35d2a865102f523f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/35d7db4cc6d4eb3e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/367d84a95412fcb4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/368f5f9b1543b4af.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/36afce98957b401c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3728609feb35934c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/37403b7b5e098d17.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3760cde6e97bb3b2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/37dbee63ae4bc606.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/37dc73950d35e97e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3818147ad677663e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/382b1198c7bb0c69.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3875f1cd70703055.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/38f598e8496cb21d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/39211b41d5d380e9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/39a0b6e21f06e312.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3b34003140d32252.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3d25d7c59bf9ef2d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/3dc00fb7a5a0f50f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3dfb93ecad2d0ddd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/3f80b25b662890fa.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/404990e279d2e81a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/41dafe4c05e4c197.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/41faa2ed023a9a23.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/42087c1b1e10d398.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4294e8b1f6326774.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/42ef7876686a8509.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/43329d702f7dd15d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/451532b5993019b3.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/451547e82d49f1e7.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4536dece597b7a8a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/45ab3298f231beda.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4690f60f15d981df.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/46daae8a818f6ff5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/48eea06bc9c0f21c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4921b615e2584133.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/49562482142ac815.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4975f1ed2a616105.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/49ba9e2beef8f6bf.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4a1cbd34d4392b38.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4a4c32ca47ece901.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4a8687a3f8ef8556.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4ab17b8b74ddb2ef.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4b0d31d2a920a05c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4c08d325ff768ecc.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/4c630cd0340cec10.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4c7e958b74223e15.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4c94b6cac99cb497.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4cd0f3f34f6df254.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4cd8127eb9e04bda.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4d72ff1744b018e0.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/4d8c13497584c459.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4dbb21ef149729aa.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/4e2cff5109726e76.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4f390abac97a888c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4f5b287b62bcc016.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/4fabf18480d0ae44.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/4fbfd6af159d67cf.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/50167e6d2dd63ecd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/50c8f7a06fed276a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/50cda54c6dada90e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5186699d34f01d3e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/51dc0ee4af77be52.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/51eedbbd61cf235d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/525ea4323737164f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/52954f66c40b0d27.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5300275d21fdcf57.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/537810490bb99382.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/54646bf4d843d7c8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/54c0fe3f7bc0d020.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/54f36569ae6f6d14.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/55002be45fe8e744.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5572c4c77bdc42b7.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/558edb528c2d6086.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/55f019410a89a2e5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/55ff776169026f43.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5635056cd9516f5d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/569a7fea4d869bb8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/56b2b014ba90b1fd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5733bfa61106363b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/573b72e6fef86320.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5a9b7d2fc3d9864d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5aeb00878621058a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5b18a859cd4fdd39.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5b403da8bdbc5430.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5b699fb882a742a2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/5b8b10559894bab9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5bad43ddc63ed02a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5bbe83343a1e040f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5be3a2f248870200.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/5c01e4935584d35a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/5c8952786fd53f5d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5c8e298584bd9831.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5cdf672d7bb0cbe2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5da36e06441bdf03.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5e7a1573e5ec503a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/5f67353ff4ad0aff.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/5fc55653b2f7a7cd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/603f46ddb2cd7de6.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6048b8420198882e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6055033439c0898d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/606ee59f0967ee46.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/607166ffc1ef187c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6191197fc1a801bb.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/62bdb76eb37d0e5a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/62cb6891e2fcecf0.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6460f0b53f75ee47.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/65e4954b8a43bd41.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6613cec8b589fb2e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/671be00a3c06d1a8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/67a674886b84983d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/67c6d139df3d38ff.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/67f90d3c0b590ebf.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/68f58f6e61ee85e9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6a1ebbd2253657b7.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6ae6854e6f6cb3e0.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/6b3a121d9232059f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6c5a4b6a0e99948c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/6cf6a048ba53c5ff.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6d4590db5ef57adb.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6d6c9495e75552c6.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/6db150a900717847.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6de4375581796bf7.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/6df0441c5b067d1d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/70b5999e37a0b927.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/70c75d32c6adfe7f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/72dededc489957c8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/739dfc162cba0650.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/73f19fb1b7123409.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/75126c3ffaba9ade.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/759a52cb97fca1bb.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/75ed89eff3c6077e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/764e7db973e42334.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/766435915691ae05.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/7721b901a48cf821.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/777959738c6d23e9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/7935730560f3a4e8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/7977ddc834a9552c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/7b086d2c84283082.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/7b39b6e04e5c04ff.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/7b9c8b1551ca6708.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/7ca070096632daa8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/7d0c840effc4fff1.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/7df5bd082c0106c8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/7e0f4b17074e72b2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/7e55461af16e97f7.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/7efce5f55e2fb077.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/7f0a21384ca1d37e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/806dc79e7ccbb193.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/80764d2d4ed4c1c4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/80a0958f9e725bdf.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/81c3c3be65edcc4a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/81ec878beed9e08e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/8366746cbce2cf43.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/839e6dd27ecd1804.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/83cb2f95c9867bc8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/83f63ee33a25bf1a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/83f87cd2dfbd30c4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/84770ca8235f808a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/84d75405bf27313b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/8578bd1979b9d7b5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/87891eac7802ffe9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/891c70e5d81f735a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/8939b027c5ae98cd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/8a5882f5710ad323.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/8a6e73a037b174e9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/8af5328048c895d3.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/8aff48f57a528fa0.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/8b806a5ec9016c42.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/8bf90ae7624d4c34.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/8cc42d939f08a154.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/8d0d523896cb3766.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/8e41881cf35590f4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/8e80da7d13a4b0e4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/8e9d3f39128d1b15.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9142cdc03aafe89e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/915a6b0df03b3c44.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/91fc0233a6df76ae.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/921cc6b96e9a711f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9249be81532387e1.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9269a0f383520723.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/927816d495fe16a1.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/929162104f7f6f16.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/93d01d83a17a4654.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9437e2e121f2c3ac.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/94ba202c52309223.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/9520e995493d59bd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/96663441761ed45c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/975a1e480c18ff09.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/97783ae8a442494e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/98d479e4a2635687.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/993cffbdd84abc36.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/9b281ef7c69301c0.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9b5521daf845cd97.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9c1fec035e4e5595.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9cc3f25048ac27c1.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/9cd4f0a99ea9a3ae.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/9d5261820cd3180d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9dd3da8a0b7cd24d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9e116184217cb77f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9e4587a2405ad0ff.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/9e8c92c383dc28ea.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9efbe7406a2b01ea.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/9fa524dbcfc9c6b9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/9fba638ddf6910a6.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a166f71f5b86e6da.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a1bf6ad381ec26ff.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a2947d2e5b87d750.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/a324271ecb8c054b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a3303a95a082b84c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a41cc4a7c701dbc5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a4a6a48188ea6bb3.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a63477e79938e0b9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a7ac6e8ffee88771.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a7b83384fe5a9e48.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a7d262767405055d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a80742d76950c579.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/a8a087788f307e86.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/a8a2e9153fadae74.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/aa16fc8f26354bfd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/ac0b0a2def3d84c6.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ac8146691f27fdfe.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ad5501a23d7451b9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ae015e77528441e4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ae03198599e3553f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ae1b7f6119c4d46b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/aee432e54036329e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/aeeace88c55d09d4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/af7f2516efaf40b3.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b0d5b9eadfa8f2c4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b21ee52a879d35b5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/b3fa8f26ca99ea1e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b5b4901917a423b6.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/b60e765227196a6b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b61fe7fe26458ffd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b67cc71beaf116a4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b6cad6c3ae316b4c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b76c999264ed45cb.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/b804596070add065.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b88eeab5fe8f0803.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b88fb07367559f1e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b8c0a6832f1b9755.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b8e23508baafe269.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b95bda6084a50777.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b96141f5b46f2680.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b96472c9ebdccd6a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b96822c76e1fa27e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b99d6aa0cf136128.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/b9e5cd2202e86e2c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ba3aaa6f74eb91fe.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/baea3d3a8fbff85d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/bb19486959abecb8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/bb20d8a4f7b56161.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/bca114342fa93915.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/bccb4208b3be349f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/bd46954d8f26a76b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/bd701afe2e5fe25b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/bd97c026822707a6.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/bdca212b357e40ff.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/be075d97817c0cca.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/be3119bfacbbfb17.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/be9e0f20be45d025.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/bf31f522998917fd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c0480b34e245fa04.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c0b03f3873168610.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c0d2b5b6ec508dd5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c0d77364fae4ee3d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c16a4482ca40e94d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/c2554d76a9c22bc8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c3111fd783f5a6fc.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c31e2c653abf43a6.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c3e52d53181e694c.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c458edff47e53de2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c6410c8b762c5e77.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/c6c0273e715bc5b9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/c731d61dc3114331.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c73ca6a2e34a311f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c863bc856a4c7398.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c8acbd452c939b28.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c8bf060d991dd298.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c8ebdc667c51e069.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/c908ea2d4956c1d5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ca85bf6257d82831.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/caad67dd57f3823e.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/cb01f33d7943ef36.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/cb68a4d98b2e065d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/cc610080788fd7f6.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/cc939372832e503b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ccf2e79c82c9df32.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/cd16398e58a80e7a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ce1db4126e21788a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/cf5e1f5f1e235b9a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/cff078c5a9d50231.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d04e70d9ed0113f5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d1131e451618d7d9.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d1f4db17b8830148.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d205fe85e85a86e2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d2eba3d00b942d59.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d519afeb8a1d4993.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d5644e268c6b22e4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d5de32d616d32ab8.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d5f4bf97c8b9b174.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d789ed0b692d7711.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d89f36fb9fbc0c33.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d8f412ed50afa458.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/d9be3d0ccfd613e5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/dabf62d83dc299e2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/dac5fd04f6d6da42.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/db047a931cb0b97b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/db3fe1754181f5b1.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/dbc0172d0c037768.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/dc7585b0aee48328.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/dc924947cb944f11.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/dcd008122553edf3.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/dd3f68cf63e61b77.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ddcf3ea7f96747b4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/def6e3f07372cf5b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/df43bb4ce67e460a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/dfc2e1262b117725.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e037d07a0f63a79f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/e10fa07cfdbc5229.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/e1a2d43b332b1350.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/e1cf87c90943a900.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e266fa6c79c59c75.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/e30c559865590b44.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e39e7ff23c0dd738.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e3e2a352b0503079.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e3fc1c0ead1259d6.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e441a22dfd844e49.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/e46fc80f33670f59.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/e4f9bb92bd072d1a.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e64925013e262042.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e680cca7e1580753.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e70475125c1f1582.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e736711f1e5fffae.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e73b9b2f18b7dabd.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e7540581d7af0837.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/e7df38d107168bb2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/e8aa6f98a027b334.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e978aa0e6ae79089.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e9ead7bae8ff32ae.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/eaf111e723aa38ae.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/eafe583352c2a842.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/eb522b9ba83bb622.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/eb68f9d2d66bf4d1.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ebc24725525eb81f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ec0cd93b5e3371de.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ed440241bfd0108b.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ed709725771f7972.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/edf40b03abb69aec.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ee6b54f633a2964d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f0dad719d2667a86.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f14c0ca22292e993.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f232e3845b875439.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f236f31bd1279d19.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f25f53338ec90463.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/f333b9fbcf8f31a7.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f3b2c137b445ef3d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f414affd355a2e40.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f4ac1daa8f606922.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f63f1020b845a1ea.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f74d8f4f59f21d5f.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/f769b6d43dea3220.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f7d838028c56dc95.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/f7e32897fbe406c5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f81407a91bd27b89.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f8905d8bf3e4f8a5.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f8f1f9ac80b88f0d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/f9a44f5acd9a92e0.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/fa23e6fbd36cdcde.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/fbd07d1cda58b7f4.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/fc312838d9ccb816.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/fc31adf17e95d700.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/fc4e5b67d665479d.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/fc8455aed8b96f26.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/fc9a9a4ddda939ca.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/fd0a1d5ef3f939bf.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/fdf7adc575e37af2.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "hevc"
+    },
+    {
+        "path":  "bench/videos/fe32faef54ff4890.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/fe7a4d678afa5c56.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/fe855aa2a3de5596.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/ffb81ca6c1161a28.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/ffe0badd50230728.mp4",
+        "dataset":  "kvn500_local",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/20953f58ec073d90.mp4",
+        "dataset":  "videos5",
+        "codec":  "mpeg4"
+    },
+    {
+        "path":  "bench/videos/4d8c13497584c459.mp4",
+        "dataset":  "videos5",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/50cda54c6dada90e.mp4",
+        "dataset":  "videos5",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/b8c0a6832f1b9755.mp4",
+        "dataset":  "videos5",
+        "codec":  "h264"
+    },
+    {
+        "path":  "bench/videos/e441a22dfd844e49.mp4",
+        "dataset":  "videos5",
+        "codec":  "mpeg4"
+    }
+]

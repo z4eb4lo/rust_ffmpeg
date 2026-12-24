@@ -1,0 +1,6 @@
+/target
+/artifacts
+.venv/
+**/*.rs.bk
+/dist/
+**/__pycache__/

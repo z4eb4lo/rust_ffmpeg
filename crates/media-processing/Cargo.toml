@@ -1,0 +1,12 @@
+[package]
+name = "media-processing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+media-core = { path = "../media-core" }
+libloading = "0.8"
+
+[dev-dependencies]
+serde_json = "1"
