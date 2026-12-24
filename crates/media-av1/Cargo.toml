@@ -1,0 +1,10 @@
+[package]
+name = "media-av1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+media-core = { path = "../media-core" }
+media-demux = { path = "../media-demux" }
+libloading = "0.8"

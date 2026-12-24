@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/media-core",
+    "crates/media-decode",
+    "crates/media-demux",
+    "crates/media-nvdec",
+    "crates/media-cuda",
+    "crates/media-processing",
+    "crates/media-pipeline",
+    "crates/media-python",
+    "crates/media-cli",
+    "crates/media-av1",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

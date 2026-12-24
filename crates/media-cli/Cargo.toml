@@ -1,0 +1,13 @@
+[package]
+name = "media-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rustmedia"
+path = "src/main.rs"
+
+[dependencies]
+media-core = { path = "../media-core" }
+serde_json = "1"

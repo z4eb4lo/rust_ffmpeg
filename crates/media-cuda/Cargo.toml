@@ -1,0 +1,15 @@
+[package]
+name = "media-cuda"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+links = "media_cuda_kernels"
+
+[dependencies]
+media-core = { path = "../media-core" }
+media-processing = { path = "../media-processing" }
+libloading = "0.8"
+
+[build-dependencies]
+# nvcc is invoked directly in build.rs; no extra crate deps.
