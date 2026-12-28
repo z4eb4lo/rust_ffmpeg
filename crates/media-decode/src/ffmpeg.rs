@@ -8,6 +8,8 @@ use media_core::{
 };
 use std::io::Read;
 use std::process::{Child, Command, Stdio};
+use std::sync::mpsc::{sync_channel, Receiver, RecvTimeoutError};
+use std::time::{Duration, Instant};
 
 /// Builds the legacy `select=eq/between` expression tree from sorted unique
 /// positions (port of decode._expr_from_runs / _select_expr).
@@ -48,6 +50,8 @@ fn expr_from_runs(runs: &[(u64, u64)]) -> String {
         format!("between(n,{a},{b})+({left})+({right})")
     }
 }
+
+const UNTAG: &str = "setparams=color_primaries=unknown:color_trc=unknown";
 
 /// Filter graph for a selection + output geometry. Mirrors legacy commands.
 /// `out`: explicit (w, h) after scale; None = scale to source w/h.
@@ -93,24 +97,30 @@ pub fn build_filter(
             Some(format!(r"select=between(n\,{start}\,{end})"))
         }
     };
+    // swscale refuses frames tagged with reserved primaries/transfer; RGB output
+    // needs neither, so drop the tags.
+    let fmt = match format {
+        PixelFormat::Rgb24 => format!("{UNTAG},format={fmt}"),
+        _ => format!("format={fmt}"),
+    };
     let scale_part = if hwaccel {
         match size {
             Some(s) => format!(
                 "scale_cuda={s}:{s}:force_original_aspect_ratio=decrease,\
 pad_cuda={s}:{s}:(ow-iw)/2:(oh-ih)/2:color=0x00000000,\
-hwdownload,format=nv12,format={fmt}"
+hwdownload,format=nv12,{fmt}"
             ),
             None => format!(
-                "scale_cuda={ow}:{oh},hwdownload,format=nv12,format={fmt}"
+                "scale_cuda={ow}:{oh},hwdownload,format=nv12,{fmt}"
             ),
         }
     } else {
         match size {
             Some(s) => format!(
                 "scale={s}:{s}:force_original_aspect_ratio=decrease,\
-pad={s}:{s}:(ow-iw)/2:(oh-ih)/2,format={fmt}"
+pad={s}:{s}:(ow-iw)/2:(oh-ih)/2,{fmt}"
             ),
-            None => format!("scale={ow}:{oh},format={fmt}"),
+            None => format!("scale={ow}:{oh},{fmt}"),
         }
     };
     Some(match select_part {
@@ -147,22 +157,35 @@ impl Default for FfmpegOptions {
     }
 }
 
+/// Streaming ffmpeg reader. The pipe is read by a helper thread so that a stuck
+/// ffmpeg (network stall, driver hang) cannot block the caller past `deadline`.
+/// Dropping the decoder kills the child process.
 pub struct FfmpegDecoder {
     proc: Child,
-    stdout: std::process::ChildStdout,
+    rx: Receiver<MediaResult<Option<Vec<u8>>>>,
     meta: VideoMetadata,
-    frame_size: usize,
     out_w: u32,
     out_h: u32,
     out_fmt: PixelFormat,
     emitted: u64,
     max_frames: u64,
     done: bool,
+    deadline: Option<Instant>,
 }
 
 impl FfmpegDecoder {
     pub fn open(path: &str, opts: &FfmpegOptions) -> MediaResult<Self> {
         let meta = crate::metadata::probe_ffprobe(path)?;
+        Self::open_with(path, opts, meta, None)
+    }
+
+    /// `open` with already probed metadata and an optional absolute deadline.
+    pub fn open_with(
+        path: &str,
+        opts: &FfmpegOptions,
+        meta: VideoMetadata,
+        deadline: Option<Instant>,
+    ) -> MediaResult<Self> {
         if meta.width == 0 || meta.height == 0 {
             return Err(MediaError::ProbeFailed("zero dimensions".into()));
         }
@@ -205,18 +228,35 @@ impl FfmpegDecoder {
             .stderr(Stdio::null())
             .spawn()
             .map_err(|e| MediaError::DecoderInitializationFailed(e.to_string()))?;
-        let stdout = child.stdout.take().expect("piped");
+        let mut stdout = child.stdout.take().expect("piped");
+        // Small bound: at most a few frames in host memory at any time.
+        let (tx, rx) = sync_channel(2);
+        std::thread::spawn(move || loop {
+            let mut buf: Vec<u8> = Vec::new();
+            let msg = if buf.try_reserve_exact(frame_size).is_err() {
+                Err(MediaError::CpuOutOfMemory {
+                    requested: frame_size as u64,
+                })
+            } else {
+                buf.resize(frame_size, 0);
+                read_exact_or_eof(&mut stdout, &mut buf).map(|n| (n > 0).then_some(buf))
+            };
+            let last = !matches!(msg, Ok(Some(_)));
+            if tx.send(msg).is_err() || last {
+                break;
+            }
+        });
         Ok(Self {
             proc: child,
-            stdout,
+            rx,
             meta,
-            frame_size,
             out_w,
             out_h,
             out_fmt: opts.format,
             emitted: 0,
             max_frames: opts.max_frames,
             done: false,
+            deadline,
         })
     }
 
@@ -233,13 +273,24 @@ impl FfmpegDecoder {
             self.done = true;
             return Ok(None);
         }
-        let mut buf = vec![0u8; self.frame_size];
-        match read_exact_or_eof(&mut self.stdout, &mut buf) {
-            Ok(0) => {
-                self.done = true;
-                Ok(None)
+        let msg = match self.deadline {
+            None => self.rx.recv().map_err(|_| RecvTimeoutError::Disconnected),
+            Some(d) => self
+                .rx
+                .recv_timeout(d.saturating_duration_since(Instant::now())),
+        };
+        let msg = match msg {
+            Ok(m) => m,
+            Err(RecvTimeoutError::Timeout) => {
+                self.proc.kill().ok();
+                Err(MediaError::Timeout("ffmpeg decode".into()))
             }
-            Ok(_) => {
+            Err(RecvTimeoutError::Disconnected) => {
+                Err(MediaError::InternalError("ffmpeg reader stopped".into()))
+            }
+        };
+        match msg {
+            Ok(Some(buf)) => {
                 self.emitted += 1;
                 let info = FrameInfo {
                     index: self.emitted - 1,
@@ -251,6 +302,10 @@ impl FfmpegDecoder {
                 };
                 Ok(Some(Frame::new(info, buf)))
             }
+            Ok(None) => {
+                self.done = true;
+                Ok(None)
+            }
             Err(e) => {
                 self.done = true;
                 Err(e)
@@ -258,10 +313,30 @@ impl FfmpegDecoder {
         }
     }
 
-    pub fn close(mut self) -> MediaResult<()> {
-        drop(self.stdout);
-        let _ = self.proc.wait();
-        Ok(())
+    /// After EOF: true when ffmpeg itself reported success (with `-xerror` any
+    /// decode error gives a non-zero code, i.e. the stream was cut short).
+    pub fn finished_ok(&mut self) -> bool {
+        for _ in 0..200 {
+            match self.proc.try_wait() {
+                Ok(Some(st)) => return st.success(),
+                Ok(None) => std::thread::sleep(Duration::from_millis(25)),
+                Err(_) => return false,
+            }
+        }
+        false
+    }
+
+    pub fn close(self) -> MediaResult<()> {
+        Ok(()) // Drop does the work
+    }
+}
+
+impl Drop for FfmpegDecoder {
+    fn drop(&mut self) {
+        // Not waiting: a process stuck in network I/O may take minutes to go.
+        if !matches!(self.proc.try_wait(), Ok(Some(_))) {
+            self.proc.kill().ok();
+        }
     }
 }
 
@@ -314,7 +389,7 @@ mod tests {
             1920, 1080, None, false, PixelFormat::Rgb24,
             None,
         ).unwrap();
-        assert_eq!(f, r"select=not(mod(n\,4)),scale=1920:1080,format=rgb24");
+        assert_eq!(f, r"select=not(mod(n\,4)),scale=1920:1080,setparams=color_primaries=unknown:color_trc=unknown,format=rgb24");
     }
 
     #[test]
@@ -326,7 +401,7 @@ mod tests {
         ).unwrap();
         assert_eq!(
             f,
-            r"select=between(n\,25\,25)+(eq(n\,0))+(eq(n\,49)),scale=64:64,format=rgb24"
+            r"select=between(n\,25\,25)+(eq(n\,0))+(eq(n\,49)),scale=64:64,setparams=color_primaries=unknown:color_trc=unknown,format=rgb24"
         );
     }
 
@@ -349,6 +424,6 @@ mod tests {
         ).unwrap();
         assert!(f.contains("scale_cuda=1088:1088:force_original_aspect_ratio=decrease"));
         assert!(f.contains("pad_cuda=1088:1088"));
-        assert!(f.contains("hwdownload,format=nv12,format=rgb24"));
+        assert!(f.contains("hwdownload,format=nv12,setparams=color_primaries=unknown:color_trc=unknown,format=rgb24"));
     }
 }

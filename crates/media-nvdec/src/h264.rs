@@ -1,7 +1,7 @@
 //! Minimal H.264 SPS/PPS/slice-header parser + POC/DPB engine for the
 //! manual NVDEC path (mirrors FFmpeg nvdec_h264.c + h264_poc.c + h264_refs).
 
-use media_core::error::MediaResult;
+use media_core::error::{MediaError, MediaResult};
 
 pub struct BitReader<'a> {
     data: &'a [u8],
@@ -11,6 +11,18 @@ pub struct BitReader<'a> {
 impl<'a> BitReader<'a> {
     pub fn new(data: &'a [u8]) -> Self {
         Self { data, bit: 0 }
+    }
+    /// Past the end `u1` keeps returning 0, so syntax loops must check this
+    /// or they never terminate on a damaged/misparsed header.
+    pub fn eof(&self) -> bool {
+        self.bit >= self.data.len() * 8
+    }
+    /// more_rbsp_data(): anything left before the final stop bit?
+    pub fn more_data(&self) -> bool {
+        let Some(last) = self.data.iter().rposition(|&b| b != 0) else {
+            return false;
+        };
+        self.bit < last * 8 + 7 - self.data[last].trailing_zeros() as usize
     }
     pub fn u(&mut self, n: u32) -> u32 {
         let mut v: u32 = 0;
@@ -72,6 +84,13 @@ pub fn rbsp_trailing(rbsp: &[u8]) -> &[u8] {
         }
     }
     rbsp
+}
+
+/// Stream features this decoder does not implement; callers go to ffmpeg.
+fn unsupported<T>(what: &str) -> MediaResult<T> {
+    Err(MediaError::UnsupportedPixelFormat(format!(
+        "NVDEC H.264 path: {what}"
+    )))
 }
 
 fn ilog2(x: u32) -> u32 {
@@ -143,14 +162,14 @@ impl Sps {
         );
         let _constraint = br.u(8);
         let level_idc = br.u(8);
-        let sps_id = br.ue();
+        let _sps_id = br.ue();
         let mut chroma_format_idc = 1u32;
         let mut bit_depth_luma = 8u32;
         let mut bit_depth_chroma = 8u32;
         let mut transform_bypass = false;
         let scaling16: Vec<Vec<u8>> = Vec::new();
         if high {
-            chroma_format_idc = if sps_id == 0 { br.ue() } else { 1 };
+            chroma_format_idc = br.ue();
             if chroma_format_idc == 3 {
                 let _sep = br.u1();
             }
@@ -159,19 +178,7 @@ impl Sps {
             transform_bypass = br.u1() == 1;
             let seq_scaling = br.u1() == 1;
             if seq_scaling {
-                // FFmpeg decode_scaling_matrices(is_sps=1): 6x16 + 2x64
-                // (+4x64 more when chroma_format_idc==3)
-                for _ in 0..6 {
-                    let _ = scaling_list(&mut br, 16);
-                }
-                for _ in 0..2 {
-                    let _ = scaling_list(&mut br, 64);
-                }
-                if chroma_format_idc == 3 {
-                    for _ in 0..4 {
-                        let _ = scaling_list(&mut br, 64);
-                    }
-                }
+                return unsupported("scaling matrices");
             }
         }
         let _ = scaling16;
@@ -326,44 +333,7 @@ impl Pps {
         // PPS slice-group syntax (7.3.2.2): num_slice_groups_minus1 + map data.
         let num_slice_groups_minus1 = br.ue();
         if num_slice_groups_minus1 > 0 {
-            let map_type = br.ue();
-            match map_type {
-                0 => {
-                    for _ in 0..=num_slice_groups_minus1 {
-                        let _ = br.ue();
-                    }
-                }
-                1 => {
-                    let dirs = 1 + ilog2(num_slice_groups_minus1);
-                    for _ in 0..dirs {
-                        let _ = br.ue();
-                        let _ = br.ue();
-                        let _ = br.ue();
-                        let _ = br.ue();
-                    }
-                }
-                2 => {
-                    let _ = br.ue();
-                    loop {
-                        let more = br.u1();
-                        let _ = br.ue();
-                        if more == 0 {
-                            break;
-                        }
-                    }
-                }
-                3 | 4 | 5 => {
-                    let _ = br.ue();
-                    let _ = br.ue();
-                }
-                _ => loop {
-                    let more = br.u1();
-                    let _ = br.ue();
-                    if more == 0 {
-                        break;
-                    }
-                },
-            }
+            return unsupported("slice groups");
         }
         let num_ref_idx_l0_active_minus1 = br.ue();
         let num_ref_idx_l1_active_minus1 = br.ue();
@@ -377,30 +347,16 @@ impl Pps {
         let redundant_pic_cnt_present = br.u1() == 1;
         let mut transform_8x8_mode = false;
         let mut second_chroma_qp_index_offset = chroma_qp_index_offset;
-        // FFmpeg: scaling matrices default to flat 16 (memset(p,16)); only overridden
-        // when pic_scaling_matrix_present lists are present.
-        let mut weight_scale4x4 = [[16u8; 16]; 6];
-        let mut weight_scale8x8 = [[16u8; 64]; 2];
-        if high_profile {
+        // Flat 16: streams with their own matrices are refused below.
+        let weight_scale4x4 = [[16u8; 16]; 6];
+        let weight_scale8x8 = [[16u8; 64]; 2];
+        // Optional tail: a High-profile PPS may end before it, and reading the stop
+        // bit as transform_8x8_mode=1 decodes to garbage without any error.
+        if high_profile && br.more_data() {
             transform_8x8_mode = br.u1() == 1;
             let scaling_present = br.u1() == 1;
             if scaling_present {
-                // FFmpeg decode_scaling_matrices(is_sps=0): per-list presence flag inline.
-                // 6x16 (4x4 Y/Cr/Cb intra+inter), then if transform_8x8: 2x64 (8x8 Y
-                // intra/inter -> NVDEC weight_scale8x8[0]/[1]); +4x64 when chroma==3.
-                for i in 0..6 {
-                    if br.u1() == 1 {
-                        weight_scale4x4[i].copy_from_slice(&scaling_list(&mut br, 16));
-                    }
-                }
-                if transform_8x8_mode {
-                    if br.u1() == 1 {
-                        weight_scale8x8[0].copy_from_slice(&scaling_list(&mut br, 64));
-                    }
-                    if br.u1() == 1 {
-                        weight_scale8x8[1].copy_from_slice(&scaling_list(&mut br, 64));
-                    }
-                }
+                return unsupported("scaling matrices");
             }
             second_chroma_qp_index_offset = br.se();
         }
@@ -523,7 +479,7 @@ pub fn parse_slice_header(nal: &[u8], sps: &Sps, pps: &Pps) -> MediaResult<Slice
         if br.u1() == 1 {
             loop {
                 let idc = br.ue();
-                if idc == 3 {
+                if idc == 3 || br.eof() {
                     break;
                 }
                 let _ = br.ue(); // abs_diff_pic_num_minus1 | long_term_pic_num
@@ -533,7 +489,7 @@ pub fn parse_slice_header(nal: &[u8], sps: &Sps, pps: &Pps) -> MediaResult<Slice
             // flag_l1 (B only)
             loop {
                 let idc = br.ue();
-                if idc == 3 {
+                if idc == 3 || br.eof() {
                     break;
                 }
                 let _ = br.ue();
@@ -549,6 +505,9 @@ pub fn parse_slice_header(nal: &[u8], sps: &Sps, pps: &Pps) -> MediaResult<Slice
         }
         for count in [l0_active, if st == 1 { l1_active } else { 0 }] {
             for _ in 0..count {
+                if br.eof() {
+                    break;
+                }
                 if br.u1() == 1 {
                     let _w = br.se();
                     let _o = br.se();
@@ -572,7 +531,7 @@ pub fn parse_slice_header(nal: &[u8], sps: &Sps, pps: &Pps) -> MediaResult<Slice
             if sh.adaptive {
                 loop {
                     let op = br.ue();
-                    if op == 0 {
+                    if op == 0 || br.eof() {
                         break;
                     }
                     let arg = if matches!(op, 1 | 2 | 3 | 4 | 6) {
@@ -591,11 +550,11 @@ pub fn parse_slice_header(nal: &[u8], sps: &Sps, pps: &Pps) -> MediaResult<Slice
     }
     // pic_order_present dec_ref_pic_flags (poc_type 0, nal_ref_idc != 0, !field_pic)
     if sps.pic_order_cnt_type == 0 && pps.pic_order_present && nal_ref_idc != 0 && !sh.field_pic {
-        for _ in 0..l0_active {
+        for _ in 0..l0_active.min(32) {
             sh.use_short_l0.push(br.u1() == 1);
         }
         if st == 1 {
-            for _ in 0..l1_active {
+            for _ in 0..l1_active.min(32) {
                 sh.use_short_l1.push(br.u1() == 1);
             }
         }
@@ -955,5 +914,21 @@ mod tests {
                 .collect::<Vec<_>>(),
             [1, 8]
         );
+    }
+}
+
+#[cfg(test)]
+mod pps_tests {
+    use super::*;
+
+    /// PPS of a real CAVLC High-profile file (no optional tail).
+    #[test]
+    fn stop_bit_is_not_transform_8x8() {
+        // ue0 ue0 0 0 ue0 ue1 ue1 0 00 se0 se0 se0 1 0 0 | stop 1 000
+        let short = Pps::parse_with_profile(&[0b1100_1010, 0b0100_0011, 0b1100_1000], true);
+        assert!(!short.unwrap().transform_8x8_mode);
+        // the same with a tail: transform_8x8=1, no matrices, se0, stop
+        let tail = [0b1100_1010, 0b0100_0011, 0b1100_1011];
+        assert!(Pps::parse_with_profile(&tail, true).unwrap().transform_8x8_mode);
     }
 }

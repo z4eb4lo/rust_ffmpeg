@@ -200,10 +200,12 @@ mod abi_tests {
         let current = unsafe { library.get::<GetCurrent>(b"cuCtxGetCurrent\0") }.unwrap();
         let mut before = std::ptr::null_mut();
         assert_eq!(unsafe { current(&mut before) }, 0);
+        let mut after = std::ptr::null_mut();
         {
             let _cuda = Cuda::load().expect("create context");
+            assert_eq!(unsafe { current(&mut after) }, 0);
+            assert_eq!(after, before, "a live owner must not stay current");
         }
-        let mut after = std::ptr::null_mut();
         assert_eq!(unsafe { current(&mut after) }, 0);
         assert_eq!(
             after, before,
@@ -216,10 +218,8 @@ mod abi_tests {
         type GetCurrent = unsafe extern "system" fn(*mut *mut c_void) -> i32;
         let caller = Cuda::load().unwrap();
         let cuda = Cuda::load().unwrap();
-        // Detach the inner owner; its scope must restore a different context.
-        let mut detached = std::ptr::null_mut();
-        assert_eq!(unsafe { (cuda.ctx_pop)(&mut detached) }, 0);
-        assert_eq!(detached, cuda.ctx);
+        // The inner scope must restore a different context.
+        let _caller_scope = caller.enter().unwrap();
         let current = unsafe { cuda._cu.get::<GetCurrent>(b"cuCtxGetCurrent\0") }.unwrap();
         let fail = || -> MediaResult<()> {
             let _scope = cuda.enter()?;
@@ -406,10 +406,14 @@ impl Cuda {
                     "cuCtxCreate failed".into(),
                 ));
             }
-            if ctx_set_current(ctx) != 0 {
+            // cuCtxCreate leaves the new context current. Hand the thread back to
+            // its owner (PyTorch in the same process fails with "invalid device
+            // context" otherwise); every call here enters the context explicitly.
+            let mut popped: *mut c_void = std::ptr::null_mut();
+            if ctx_pop(&mut popped) != 0 {
                 ctx_destroy(ctx);
                 return Err(MediaError::DecoderInitializationFailed(
-                    "cuCtxSetCurrent failed".into(),
+                    "cuCtxPopCurrent failed".into(),
                 ));
             }
             Ok(Cuda {
@@ -1820,13 +1824,143 @@ pub fn decode_h264_nvdec_stride(
     download_stride: usize,
     download_start: usize,
 ) -> MediaResult<(u32, u32, Vec<(u32, Vec<u8>)>)> {
-    let download_stride = download_stride.max(1);
+    let stride = download_stride.max(1);
+    let mut frames: Vec<(i64, u32, Vec<u8>)> = Vec::new();
+    let (w, h) = decode_h264_core(
+        path,
+        &|rank| rank >= download_start && (rank - download_start) % stride == 0,
+        usize::MAX,
+        None,
+        &mut |f| {
+            frames.push((f.pts, f.pitch, f.nv12.to_vec()));
+            Ok(())
+        },
+    )?;
+    // Drain order is decode order; PTS gives display order (B pictures).
+    frames.sort_by_key(|f| f.0);
+    Ok((w, h, frames.into_iter().map(|f| (f.1, f.2)).collect()))
+}
+
+/// One downloaded surface, borrowed for the duration of the sink call.
+pub struct NvFrame<'a> {
+    pub pts: i64,
+    /// Display-order index among the track's visible frames.
+    pub rank: usize,
+    pub width: u32,
+    pub height: u32,
+    pub pitch: u32,
+    pub nv12: &'a [u8],
+}
+
+/// Decode H.264 and hand over only the frames at `positions` (sorted display
+/// indices), in display order, one at a time. Host memory stays at the file
+/// size plus a few surfaces regardless of the video length: everything else is
+/// decoded on the GPU as reference only and never copied. Decoding stops as soon
+/// as the last requested frame is out. Returns the number of delivered frames.
+pub fn decode_h264_nvdec_select(
+    path: &str,
+    positions: &[u64],
+    deadline: Option<std::time::Instant>,
+    sink: &mut dyn FnMut(&NvFrame) -> MediaResult<()>,
+) -> MediaResult<usize> {
+    // Frames held back until all earlier requested ones are out.
+    const MAX_HELD: usize = 32;
+    let mut held: std::collections::BTreeMap<usize, (i64, u32, u32, u32, Vec<u8>)> =
+        Default::default();
+    let mut next = 0usize; // index into positions of the next frame to deliver
+    let mut sent = 0usize;
+    let emit = |held: &mut std::collections::BTreeMap<usize, (i64, u32, u32, u32, Vec<u8>)>,
+                next: &mut usize,
+                sent: &mut usize,
+                force: usize,
+                sink: &mut dyn FnMut(&NvFrame) -> MediaResult<()>|
+     -> MediaResult<()> {
+        while let Some((&rank, _)) = held.first_key_value() {
+            let due = positions.get(*next).is_some_and(|&p| p as usize == rank);
+            if !due && held.len() <= force {
+                break;
+            }
+            let (rank, (pts, width, height, pitch, nv12)) = held.pop_first().unwrap();
+            sink(&NvFrame {
+                pts,
+                rank,
+                width,
+                height,
+                pitch,
+                nv12: &nv12,
+            })?;
+            *sent += 1;
+            *next = positions.partition_point(|&p| p as usize <= rank);
+        }
+        Ok(())
+    };
+    decode_h264_core(
+        path,
+        &|rank| positions.binary_search(&(rank as u64)).is_ok(),
+        positions.len(),
+        deadline,
+        &mut |f| {
+            match positions.get(next) {
+                Some(&p) if p as usize == f.rank => {
+                    sink(f)?;
+                    sent += 1;
+                    next += 1;
+                }
+                // Later than expected: wait for the missing earlier ones.
+                Some(&p) if f.rank > p as usize => {
+                    held.insert(f.rank, (f.pts, f.width, f.height, f.pitch, f.nv12.to_vec()));
+                }
+                // Order was already given up on for this one.
+                _ => {}
+            }
+            emit(&mut held, &mut next, &mut sent, MAX_HELD, sink)
+        },
+    )?;
+    emit(&mut held, &mut next, &mut sent, 0, sink)?;
+    Ok(sent)
+}
+
+/// Remember the stream's only SPS or PPS. This path decodes with one parameter
+/// set; spliced files carry several, and using the wrong one yields garbage
+/// pictures without any error, so a second distinct set is refused.
+fn single_param_set<'a>(slot: &mut Option<&'a [u8]>, nal: &'a [u8]) -> MediaResult<()> {
+    match *slot {
+        Some(known) if known != nal => Err(MediaError::UnsupportedPixelFormat(
+            "NVDEC path handles a single SPS/PPS only".into(),
+        )),
+        _ => {
+            *slot = Some(nal);
+            Ok(())
+        }
+    }
+}
+
+#[cfg(test)]
+mod param_set_tests {
+    #[test]
+    fn repeats_are_fine_but_a_different_set_is_refused() {
+        let mut slot = None;
+        super::single_param_set(&mut slot, &[0x67, 1]).unwrap();
+        super::single_param_set(&mut slot, &[0x67, 1]).unwrap();
+        assert!(super::single_param_set(&mut slot, &[0x67, 2]).is_err());
+    }
+}
+
+/// NVDEC H.264 decode loop. `want(rank)` picks display-order frames to download;
+/// the loop ends after `n_wanted` of them. `sink` receives them in drain order.
+fn decode_h264_core(
+    path: &str,
+    want: &dyn Fn(usize) -> bool,
+    n_wanted: usize,
+    deadline: Option<std::time::Instant>,
+    sink: &mut dyn FnMut(&NvFrame) -> MediaResult<()>,
+) -> MediaResult<(u32, u32)> {
     let mp4 = media_demux::Mp4File::open(path)?;
     let (ti, samples) = mp4.first_video_track()?;
     if ti.config.is_empty() {
         return Err(MediaError::InvalidMetadata("no avcC config".into()));
     }
-    let data = std::fs::read(path).map_err(|e| MediaError::FileNotFound(format!("{path}: {e}")))?;
+    let data = mp4.data();
 
     // ---- avcC -> SPS/PPS ----
     let avcc = &ti.config;
@@ -1835,14 +1969,14 @@ pub fn decode_h264_nvdec_stride(
     }
     let num_sps = (avcc[5] & 0x1f) as usize;
     let mut off = 6usize;
-    let mut sps_rbsp: Option<Vec<u8>> = None;
-    let mut pps_rbsp: Option<Vec<u8>> = None;
+    let mut sps_nal: Option<&[u8]> = None;
+    let mut pps_nal: Option<&[u8]> = None;
     for _ in 0..num_sps {
         let l = u16::from_be_bytes([avcc[off], avcc[off + 1]]) as usize;
         off += 2;
         let nal = &avcc[off..off + l];
         if nal[0] & 0x1f == 7 {
-            sps_rbsp = Some(rbsp_unescape(&nal[1..]));
+            single_param_set(&mut sps_nal, nal)?;
         }
         off += l;
     }
@@ -1853,18 +1987,28 @@ pub fn decode_h264_nvdec_stride(
         off += 2;
         let nal = &avcc[off..off + l];
         if nal[0] & 0x1f == 8 {
-            pps_rbsp = Some(rbsp_unescape(&nal[1..]));
+            single_param_set(&mut pps_nal, nal)?;
         }
         off += l;
     }
-    let sps_rbsp = sps_rbsp.ok_or_else(|| MediaError::InvalidMetadata("no SPS".into()))?;
-    let pps_rbsp = pps_rbsp.ok_or_else(|| MediaError::InvalidMetadata("no PPS".into()))?;
+    let unescape = |nal: Option<&[u8]>, what: &str| {
+        nal.map(|n| rbsp_unescape(&n[1..]))
+            .ok_or_else(|| MediaError::InvalidMetadata(format!("no {what}")))
+    };
+    let sps_rbsp = unescape(sps_nal, "SPS")?;
+    let pps_rbsp = unescape(pps_nal, "PPS")?;
     let sps = h264::Sps::parse(&sps_rbsp)?;
     let high_profile = matches!(
         sps.profile_idc,
         100 | 110 | 122 | 244 | 44 | 83 | 86 | 118 | 128
     );
     let pps = h264::Pps::parse_with_profile(&pps_rbsp, high_profile)?;
+    // Fail closed on what this path does not implement; callers fall back to ffmpeg.
+    if !sps.frame_mbs_only || sps.bit_depth_luma != 8 || sps.chroma_format_idc != 1 {
+        return Err(MediaError::UnsupportedPixelFormat(
+            "NVDEC path handles progressive 8-bit 4:2:0 only".into(),
+        ));
+    }
 
     let cuda = Cuda::load()?;
     // FFmpeg-exact: pool = dpb_size + 2 (nvdec.c: decode_pool_size from
@@ -1907,12 +2051,15 @@ pub fn decode_h264_nvdec_stride(
         reserved2: [0; 4],
     };
     // FFmpeg-exact: capability check before decoder creation.
-    unsafe {
-        let mut caps = [0u8; 96];
-        *(caps.as_mut_ptr() as *mut i32) = CODEC_H264;
-        *((caps.as_mut_ptr() as *mut u8).add(4) as *mut i32) = CHROMA_420;
-        *((caps.as_mut_ptr() as *mut u8).add(8) as *mut u32) = 0;
-        (cuda.get_decoder_caps)(caps.as_mut_ptr() as *mut u8);
+    {
+        let _current = cuda.enter()?;
+        unsafe {
+            let mut caps = [0u8; 96];
+            *(caps.as_mut_ptr() as *mut i32) = CODEC_H264;
+            *((caps.as_mut_ptr() as *mut u8).add(4) as *mut i32) = CHROMA_420;
+            *((caps.as_mut_ptr() as *mut u8).add(8) as *mut u32) = 0;
+            (cuda.get_decoder_caps)(caps.as_mut_ptr() as *mut u8);
+        }
     }
     let mut dec: *mut c_void = std::ptr::null_mut();
     let rc = {
@@ -1930,7 +2077,8 @@ pub fn decode_h264_nvdec_stride(
 
     let mut poc_state = h264::PocState::default();
     let mut dpb = h264::Dpb::default();
-    let mut frames: Vec<(i64, u32, Vec<u8>)> = Vec::new();
+    let mut nv12: Vec<u8> = Vec::new(); // reused for every download
+    let mut delivered = 0usize;
     let mut surface_seq: u32 = 0;
     // Interleaved decode+drain pipeline (FFmpeg's model): keep `ahead` pictures
     // in flight, then map each frame by its surface index (FFmpeg's cf->idx),
@@ -1959,16 +2107,13 @@ pub fn decode_h264_nvdec_stride(
             }
         }
     }
-    // want_download(rank): select display-order ranks start, start+stride, ...
-    let want_download =
-        |rank: usize| rank >= download_start && (rank - download_start) % download_stride == 0;
     // FFmpeg nvdec.c model: map each frame by its decode surface index
     // (cf->idx), download, then release with cuvidUnmapVideoFrame64 by device
     // pointer. With ulNumOutputSurfaces=1 the single output surface keeps
     // turning over as frames are mapped+unmapped in display order.
     macro_rules! drain_one {
         ($ci:expr, $pts:expr, $rank:expr) => {{
-            if !want_download($rank) {
+            if $rank == usize::MAX || !want($rank) {
                 // Still decoded (already done) but skip map+DtoH+unmap for this frame.
                 None::<()>
             } else {
@@ -1976,7 +2121,7 @@ pub fn decode_h264_nvdec_stride(
                 let mut pitch: u32 = 0;
                 let mut vpp = [0u8; 264];
                 unsafe { *(vpp.as_mut_ptr() as *mut i32) = 1 }; // progressive_frame
-                let _current = cuda.enter()?;
+                let current = cuda.enter()?;
                 // cuvidMapVideoFrame64(dec, surface_idx, &devptr, &pitch, &vpp)
                 let rc = unsafe {
                     (cuda.map_frame64)(
@@ -1991,7 +2136,17 @@ pub fn decode_h264_nvdec_stride(
                     return Err(cu_err(&cuda, rc, "map_frame"));
                 }
                 let total = (pitch * sps.coded_height) as usize * 3 / 2;
-                let mut nv12 = vec![0u8; total];
+                if nv12.len() != total {
+                    // An infallible allocation would abort the whole process.
+                    nv12.clear();
+                    if nv12.try_reserve_exact(total).is_err() {
+                        unsafe { (cuda.unmap_frame64)(dec, dptr) };
+                        return Err(MediaError::CpuOutOfMemory {
+                            requested: total as u64,
+                        });
+                    }
+                    nv12.resize(total, 0);
+                }
                 let rc =
                     unsafe { (cuda.memcpy_dtoh)(nv12.as_mut_ptr() as *mut c_void, dptr, total) };
                 let urc = unsafe {
@@ -2004,14 +2159,31 @@ pub fn decode_h264_nvdec_stride(
                 if urc != 0 {
                     return Err(cu_err(&cuda, urc, "unmap_frame"));
                 }
-                frames.push(($pts, pitch, nv12));
+                drop(current); // the sink may run the caller's own CUDA code
+                sink(&NvFrame {
+                    pts: $pts,
+                    rank: $rank,
+                    width: sps.coded_width,
+                    height: sps.coded_height,
+                    pitch,
+                    nv12: &nv12,
+                })?;
+                delivered += 1;
                 Some(())
             }
         }};
     }
 
     for (si, s) in samples.iter().enumerate() {
-        let raw = &data[s.offset as usize..(s.offset + s.size as u64) as usize];
+        if delivered >= n_wanted {
+            break;
+        }
+        if deadline.is_some_and(|d| std::time::Instant::now() >= d) {
+            return Err(MediaError::Timeout(format!("nvdec: {path}")));
+        }
+        let raw = data
+            .get(s.offset as usize..s.offset as usize + s.size as usize)
+            .ok_or_else(|| MediaError::CorruptedStream(format!("{path}: sample {si} past EOF")))?;
         // split AVCC into NALs
         let mut nals: Vec<&[u8]> = Vec::new();
         let mut p = 0usize;
@@ -2023,6 +2195,14 @@ pub fn decode_h264_nvdec_stride(
             }
             nals.push(&raw[p..p + l]);
             p += l;
+        }
+        nals.retain(|n| !n.is_empty());
+        for n in &nals {
+            match n[0] & 0x1f {
+                7 => single_param_set(&mut sps_nal, n)?,
+                8 => single_param_set(&mut pps_nal, n)?,
+                _ => {}
+            }
         }
         // collect all NALs for bitstream (FFmpeg NALFF path includes SEI/AUD/etc)
         let all_nals: Vec<&[u8]> = nals.clone();
@@ -2219,20 +2399,13 @@ pub fn decode_h264_nvdec_stride(
     }
     // Drain the remaining in-flight frames.
     while let Some((ci, pts, rank)) = q.pop_front() {
+        if delivered >= n_wanted {
+            break;
+        }
         drain_one!(ci, pts, rank);
     }
 
-    // The sample table is in decode order. ctts-adjusted PTS determines display
-    // order (including B pictures). Pre-roll is decoded for references, but is
-    // not part of the track's edited output.
-    frames.sort_by_key(|frame| frame.0);
-    let frames = frames
-        .into_iter()
-        .filter(|frame| frame.0 >= 0)
-        .map(|(_, pitch, nv12)| (pitch, nv12))
-        .collect();
-
-    Ok((sps.coded_width, sps.coded_height, frames))
+    Ok((sps.coded_width, sps.coded_height))
 }
 
 fn peek_slice_type(nal: &[u8], sps: &h264::Sps) -> u32 {

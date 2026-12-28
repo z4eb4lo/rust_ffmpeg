@@ -2,13 +2,37 @@
 
 use media_core::error::MediaError;
 use media_pipeline::{Backend, Engine, EngineOptions};
-use pyo3::exceptions::PyRuntimeError;
+use pyo3::exceptions::{PyMemoryError, PyRuntimeError, PyTimeoutError};
 use pyo3::prelude::*;
 use pyo3::types::{PyBytes, PyDict};
-use std::sync::Mutex;
+use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::sync::{Mutex, MutexGuard};
+use std::time::Duration;
 
 fn to_py_err(e: MediaError) -> PyErr {
-    PyRuntimeError::new_err(e.to_string())
+    match e {
+        MediaError::Timeout(_) => PyTimeoutError::new_err(e.to_string()),
+        MediaError::CpuOutOfMemory { .. } => PyMemoryError::new_err(e.to_string()),
+        _ => PyRuntimeError::new_err(e.to_string()),
+    }
+}
+
+/// A panic would surface as BaseException and kill the stage; report it as an
+/// ordinary error of this one video instead.
+fn guarded<T>(f: impl FnOnce() -> Result<T, MediaError>) -> Result<T, MediaError> {
+    catch_unwind(AssertUnwindSafe(f)).unwrap_or_else(|p| {
+        let msg = p
+            .downcast_ref::<String>()
+            .cloned()
+            .or_else(|| p.downcast_ref::<&str>().map(|s| s.to_string()))
+            .unwrap_or_default();
+        Err(MediaError::InternalError(format!("panic: {msg}")))
+    })
+}
+
+/// The engine holds only a metadata cache, so it stays usable after a panic.
+fn lock(m: &Mutex<Engine>) -> MutexGuard<'_, Engine> {
+    m.lock().unwrap_or_else(|e| e.into_inner())
 }
 
 fn status_str(s: media_core::error::DecodeStatus) -> &'static str {
@@ -59,7 +83,7 @@ impl PyEngine {
     }
 
     fn probe(&self, py: Python<'_>, path: &str) -> PyResult<Py<PyDict>> {
-        let meta = self.inner.lock().unwrap().probe(path).map_err(to_py_err)?;
+        let meta = lock(&self.inner).probe(path).map_err(to_py_err)?;
         let d = PyDict::new(py);
         d.set_item("width", meta.width)?;
         d.set_item("height", meta.height)?;
@@ -85,8 +109,7 @@ impl PyEngine {
         let engine = &self.inner;
         let (frames, actual, status) = py
             .allow_threads(move || {
-                let mut e = engine.lock().unwrap();
-                e.decode_video(&path, &positions, hwaccel, size)
+                guarded(|| lock(engine).decode_video(&path, &positions, hwaccel, size))
             })
             .map_err(to_py_err)?;
         let out: Vec<Py<PyBytes>> = frames
@@ -94,6 +117,48 @@ impl PyEngine {
             .map(|f| PyBytes::new(py, &f.data).into())
             .collect();
         Ok((out, actual, status_str(status)))
+    }
+
+    /// Streaming decode: calls `on_frame(position, rgb24_bytes)` for every
+    /// requested frame in display order and returns the status. An exception in
+    /// the callback stops decoding and propagates. The callback must not call
+    /// back into the same engine.
+    #[pyo3(signature = (path, positions, on_frame, hwaccel = true, timeout = None))]
+    fn decode_each(
+        &self,
+        py: Python<'_>,
+        path: String,
+        positions: Vec<u64>,
+        on_frame: Py<PyAny>,
+        hwaccel: bool,
+        timeout: Option<f64>,
+    ) -> PyResult<&'static str> {
+        let engine = &self.inner;
+        let mut raised: Option<PyErr> = None;
+        let slot = &mut raised;
+        let timeout = timeout.map(|t| Duration::from_secs_f64(t.max(0.0)));
+        let res = py.allow_threads(move || {
+            guarded(|| {
+                lock(engine).decode_each(&path, &positions, hwaccel, None, timeout, &mut |pos, f| {
+                    Python::with_gil(|py| {
+                        let data = PyBytes::new_with(py, f.data.len(), |b| {
+                            b.copy_from_slice(&f.data);
+                            Ok(())
+                        });
+                        data.and_then(|d| on_frame.call1(py, (pos, d)))
+                            .map(|_| ())
+                            .map_err(|e| {
+                                *slot = Some(e);
+                                MediaError::Cancelled("on_frame raised".into())
+                            })
+                    })
+                })
+            })
+        });
+        match raised {
+            Some(e) => Err(e),
+            None => res.map(status_str).map_err(to_py_err),
+        }
     }
 
     /// Legacy gray_loader.load_frames: -> bytes [T, h, w] uint8 gray.
@@ -112,7 +177,7 @@ impl PyEngine {
         let den = 1u32;
         let data = py
             .allow_threads(move || {
-                let mut e = engine.lock().unwrap();
+                let mut e = lock(engine);
                 e.load_gray_frames(&path, num, den, max_frames, w, h)
             })
             .map_err(to_py_err)?;
@@ -136,7 +201,7 @@ impl PyEngine {
         let engine = &self.inner;
         let data = py
             .allow_threads(move || {
-                let mut e = engine.lock().unwrap();
+                let mut e = lock(engine);
                 e.load_gray_frames_nvdec(&path, fps_num, fps_den, max_frames, w, h)
             })
             .map_err(to_py_err)?;
@@ -157,7 +222,7 @@ impl PyEngine {
         let engine = &self.inner;
         let frames = py
             .allow_threads(move || {
-                let mut e = engine.lock().unwrap();
+                let mut e = lock(engine);
                 e.iter_mobile_frames(&path, step, max_frames, size)
             })
             .map_err(to_py_err)?;

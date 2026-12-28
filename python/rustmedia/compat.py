@@ -141,17 +141,26 @@ def _run_ffmpeg(path, positions, hwaccel=True, timeout=3600):
     select=eq(n,p) path byte-for-byte on the testset H.264 corpus."""
     if not positions:
         return [], [], "no_positions"
+    frames, actual = [], []
+
+    def keep(pos, frame):
+        actual.append(pos)
+        frames.append(frame)
+
     try:
-        frames, actual, status = _engine().decode_video(
-            path, list(positions), hwaccel=hwaccel, size=None
+        status = _engine().decode_each(
+            path, positions, keep, hwaccel=hwaccel, timeout=timeout
         )
+    except TimeoutError:
+        # The time budget is spent; a second full decode would double it.
+        return frames, actual, "timeout"
     except Exception:
         if _BACKEND == "rust":
             raise
         return _legacy_module()._run_ffmpeg(
             path, positions, hwaccel=hwaccel, timeout=timeout
         )
-    return [bytes(f) for f in frames], list(actual), status
+    return frames, actual, status
 
 
 def decode_video(path, positions, size=None, timeout=3600):
@@ -161,7 +170,7 @@ def decode_video(path, positions, size=None, timeout=3600):
             path, positions, size=size, timeout=timeout
         )
 
-    frames, _actual, status = _run_ffmpeg(path, positions, timeout=timeout)
+    frames, actual, status = _run_ffmpeg(path, positions, timeout=timeout)
     if not frames:
         return frames, [], status
     if size:
@@ -169,7 +178,6 @@ def decode_video(path, positions, size=None, timeout=3600):
         w, h = (probe["width"], probe["height"]) if probe else (0, 0)
         if w and h:
             frames = [_letterbox(f, w, h, size) for f in frames]
-    actual = positions[: len(frames)]
     return frames, actual, status
 
 

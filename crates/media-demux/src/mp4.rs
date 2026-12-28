@@ -53,6 +53,11 @@ impl Mp4File {
         Ok(Self { data })
     }
 
+    /// Whole file contents; sample offsets index into it.
+    pub fn data(&self) -> &[u8] {
+        &self.data
+    }
+
     /// Walk top-level boxes, find moov, return first video track + samples.
     pub fn first_video_track(&self) -> MediaResult<(TrackInfo, Vec<Sample>)> {
         let mut cursor = 0usize;

@@ -1,25 +1,48 @@
 use media_core::{error::{MediaError, MediaResult}, metadata::VideoMetadata};
 use serde_json::Value;
-use std::process::Command;
+use std::io::Read;
+use std::process::{Command, Stdio};
+use std::time::Duration;
+
+const PROBE_TIMEOUT: Duration = Duration::from_secs(60);
 
 /// Run ffprobe with the legacy decode field set and map to VideoMetadata.
 /// fps fallback 25.0 mirrors decode._probe.
 pub fn probe_ffprobe(path: &str) -> MediaResult<VideoMetadata> {
-    let out = Command::new("ffprobe")
+    let mut child = Command::new("ffprobe")
         .args([
             "-v", "error", "-select_streams", "v:0",
             "-show_entries", "stream=width,height,r_frame_rate,avg_frame_rate,nb_frames,codec_name,pix_fmt,color_space,color_range",
             "-show_entries", "format=duration,format_name",
             "-of", "json", path,
         ])
-        .output()
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
         .map_err(|e| MediaError::InternalError(format!("ffprobe spawn: {e}")))?;
-    if !out.status.success() {
-        return Err(MediaError::ProbeFailed(
-            String::from_utf8_lossy(&out.stderr).trim().to_string(),
-        ));
+    let mut stdout = child.stdout.take().expect("piped");
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let mut buf = Vec::new();
+        let res = stdout.read_to_end(&mut buf).map(|_| buf);
+        tx.send(res).ok();
+    });
+    let out = match rx.recv_timeout(PROBE_TIMEOUT) {
+        Ok(Ok(buf)) => buf,
+        Ok(Err(e)) => return Err(MediaError::ProbeFailed(e.to_string())),
+        Err(_) => {
+            child.kill().ok();
+            return Err(MediaError::Timeout(format!("ffprobe: {path}")));
+        }
+    };
+    let status = child
+        .wait()
+        .map_err(|e| MediaError::InternalError(format!("ffprobe wait: {e}")))?;
+    if !status.success() {
+        return Err(MediaError::ProbeFailed(format!("ffprobe {status}: {path}")));
     }
-    let v: Value = serde_json::from_slice(&out.stdout)
+    let v: Value = serde_json::from_slice(&out)
         .map_err(|e| MediaError::InvalidMetadata(e.to_string()))?;
     let st = &v["streams"][0];
     let fmt = &v["format"];

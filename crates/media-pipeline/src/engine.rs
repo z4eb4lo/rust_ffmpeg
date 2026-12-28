@@ -2,7 +2,7 @@
 
 use crate::cache::MetadataCache;
 use media_core::{
-    error::MediaResult,
+    error::{DecodeStatus, MediaError, MediaResult},
     frame::{Frame, PixelFormat},
     metadata::VideoMetadata,
     sample::sample_positions,
@@ -10,6 +10,7 @@ use media_core::{
 };
 use media_decode::{ffmpeg::build_filter, FfmpegDecoder, FfmpegOptions};
 use media_processing::{ColorRange, ColorSpace};
+use std::time::{Duration, Instant};
 
 /// Map probed ffprobe color fields to the processing cascade descriptor.
 /// bt709 source -> cascade; anything else (unknown/smpte170m/bt470bg) uses the
@@ -70,127 +71,157 @@ impl Engine {
         self.cache.get(path)
     }
 
-    /// Legacy decode.decode_video: probe + NVDEC attempt + CPU retry.
-    /// Returns (frames, actual_positions, status).
-    ///
-    /// When `hwaccel=true`, tries NVDEC hardware decode first (no ffmpeg spawn),
-    /// converts NV12→RGB24 on GPU, falls back to ffmpeg d3d11va pipe on failure.
+    /// Legacy decode.decode_video: returns (frames, actual_positions, status).
+    /// Collects everything in memory; prefer `decode_each` for full-size frames.
     pub fn decode_video(
         &mut self,
         path: &str,
         positions: &[u64],
         hwaccel: bool,
         size: Option<u32>,
-    ) -> MediaResult<(Vec<Frame>, Vec<u64>, media_core::error::DecodeStatus)> {
-        if positions.is_empty() {
-            return Ok((
-                Vec::new(),
-                Vec::new(),
-                media_core::error::DecodeStatus::DecodeFailed,
-            ));
-        }
-        let positions: Vec<u64> = {
-            let mut v: Vec<u64> = positions.to_vec();
-            v.sort_unstable();
-            v.dedup();
-            v
-        };
-        let meta = self.cache.get(path)?;
-        if meta.width == 0 {
-            return Ok((
-                Vec::new(),
-                Vec::new(),
-                media_core::error::DecodeStatus::ProbeFailed,
-            ));
-        }
-
-        // NVDEC fast path: decode all frames on GPU, pick by position, convert
-        // NV12→RGB24 on GPU. Avoids ffmpeg spawn entirely. Works for H264/HEVC/AV1.
-        if hwaccel {
-            if let Ok(result) = self.decode_video_nvdec(path, &positions, size) {
-                let (frames, status) = result;
-                let n = frames.len();
-                return Ok((frames, positions[..n].to_vec(), status));
-            }
-        }
-
-        let run = |hw: bool| -> MediaResult<(Vec<Frame>, media_core::error::DecodeStatus)> {
-            let opts = FfmpegOptions {
-                selection: FrameSelection::Positions {
-                    indices: positions.clone(),
-                },
-                hwaccel: hw,
-                size,
-                out: None,
-                format: PixelFormat::Rgb24,
-                max_frames: 0,
-                ffmpeg_bin: self.opts.ffmpeg_bin.clone(),
-            };
-            let mut dec = FfmpegDecoder::open(path, &opts)?;
-            let mut frames = Vec::new();
-            let mut status = media_core::error::DecodeStatus::Ok;
-            loop {
-                match dec.next_frame() {
-                    Ok(Some(f)) => frames.push(f),
-                    Ok(None) => break,
-                    Err(media_core::error::MediaError::IncompleteFrame { .. }) => {
-                        status = media_core::error::DecodeStatus::Incomplete;
-                        break;
-                    }
-                    Err(e) => return Err(e),
-                }
-            }
-            dec.close().ok();
-            if frames.len() < positions.len() && status == media_core::error::DecodeStatus::Ok {
-                status = media_core::error::DecodeStatus::Incomplete;
-            }
-            Ok((frames, status))
-        };
-        // Legacy auto: hw attempt; on decode_failed or < half frames, CPU retry.
-        if hwaccel {
-            let (frames, status) = run(true).unwrap_or_else(|_| {
-                (
-                    Vec::<Frame>::new(),
-                    media_core::error::DecodeStatus::DecodeFailed,
-                )
-            });
-            if status != media_core::error::DecodeStatus::Ok
-                && (status == media_core::error::DecodeStatus::DecodeFailed
-                    || frames.len() * 2 < positions.len())
-            {
-                let (frames2, status2) = run(false)?;
-                let n = frames2.len();
-                return Ok((frames2, positions[..n].to_vec(), status2));
-            }
-            let n = frames.len();
-            return Ok((frames, positions[..n].to_vec(), status));
-        }
-        let (frames, status) = run(false)?;
-        let n = frames.len();
-        Ok((frames, positions[..n].to_vec(), status))
+    ) -> MediaResult<(Vec<Frame>, Vec<u64>, DecodeStatus)> {
+        let (mut frames, mut actual) = (Vec::new(), Vec::new());
+        let status =
+            self.decode_each(path, positions, hwaccel, size, None, &mut |pos, frame| {
+                actual.push(pos);
+                frames.push(frame);
+                Ok(())
+            })?;
+        Ok((frames, actual, status))
     }
 
-    /// NVDEC hardware decode → NV12 → GPU RGB24 for arbitrary positions.
-    /// Decodes ALL frames via NVDEC (no ffmpeg spawn), picks frames at the
-    /// requested display-order positions, converts each to RGB24 on GPU.
-    /// Falls back to ffmpeg d3d11va pipe when NVDEC fails or codec unsupported.
-    fn decode_video_nvdec(
+    /// Streaming decode: `sink(position, RGB24 frame)` is called once per
+    /// requested frame, in display order, and nothing is accumulated here.
+    ///
+    /// `hwaccel`: H.264 goes through direct NVDEC, every other codec through
+    /// ffmpeg on the same NVDEC hardware (the in-house HEVC header parser is not
+    /// spec-complete and returned wrong pictures). If a stage fails half-way the
+    /// next one continues after the last delivered position, so the sink never
+    /// sees a frame twice. A sink error must be `Cancelled`; it and `Timeout`
+    /// end the call without fallback.
+    pub fn decode_each(
         &mut self,
         path: &str,
         positions: &[u64],
+        hwaccel: bool,
         size: Option<u32>,
-    ) -> MediaResult<(Vec<Frame>, media_core::error::DecodeStatus)> {
+        timeout: Option<Duration>,
+        sink: &mut dyn FnMut(u64, Frame) -> MediaResult<()>,
+    ) -> MediaResult<DecodeStatus> {
+        let deadline = timeout.map(|t| Instant::now() + t);
+        let mut positions = positions.to_vec();
+        positions.sort_unstable();
+        positions.dedup();
+        if positions.is_empty() {
+            return Ok(DecodeStatus::DecodeFailed);
+        }
+        let meta = self.cache.get(path)?;
+        if meta.width == 0 {
+            return Ok(DecodeStatus::ProbeFailed);
+        }
+        let mut last: Option<u64> = None;
+        let mut sent = 0usize;
+        let mut complete = false;
+        if hwaccel && size.is_none() && meta.codec.eq_ignore_ascii_case("h264") {
+            let mut deliver = |pos: u64, frame: Frame| -> MediaResult<()> {
+                sink(pos, frame)?;
+                last = Some(pos);
+                sent += 1;
+                Ok(())
+            };
+            match self.decode_each_nvdec(path, &positions, deadline, &mut deliver) {
+                Ok(()) => complete = true,
+                Err(e @ (MediaError::Cancelled(_) | MediaError::Timeout(_))) => return Err(e),
+                Err(_) => {}
+            }
+        }
+        for hw in [true, false] {
+            if complete || (hw && !hwaccel) {
+                continue;
+            }
+            let rest: Vec<u64> = positions
+                .iter()
+                .copied()
+                .filter(|p| last.map_or(true, |l| *p > l))
+                .collect();
+            if rest.is_empty() {
+                break;
+            }
+            let mut deliver = |pos: u64, frame: Frame| -> MediaResult<()> {
+                sink(pos, frame)?;
+                last = Some(pos);
+                sent += 1;
+                Ok(())
+            };
+            match self.decode_each_ffmpeg(path, &meta, &rest, hw, size, deadline, &mut deliver) {
+                Ok(clean) => complete = clean,
+                Err(e @ (MediaError::Cancelled(_) | MediaError::Timeout(_))) => return Err(e),
+                Err(_) => {}
+            }
+        }
+        Ok(if sent == 0 {
+            DecodeStatus::DecodeFailed
+        } else if sent < positions.len() {
+            DecodeStatus::Incomplete
+        } else {
+            DecodeStatus::Ok
+        })
+    }
+
+    /// → true when ffmpeg reached the end of the stream without errors.
+    #[allow(clippy::too_many_arguments)]
+    fn decode_each_ffmpeg(
+        &self,
+        path: &str,
+        meta: &VideoMetadata,
+        positions: &[u64],
+        hwaccel: bool,
+        size: Option<u32>,
+        deadline: Option<Instant>,
+        sink: &mut dyn FnMut(u64, Frame) -> MediaResult<()>,
+    ) -> MediaResult<bool> {
+        let opts = FfmpegOptions {
+            selection: FrameSelection::Positions {
+                indices: positions.to_vec(),
+            },
+            hwaccel,
+            size,
+            out: None,
+            format: PixelFormat::Rgb24,
+            max_frames: 0,
+            ffmpeg_bin: self.opts.ffmpeg_bin.clone(),
+        };
+        let mut dec = FfmpegDecoder::open_with(path, &opts, meta.clone(), deadline)?;
+        for &pos in positions {
+            match dec.next_frame()? {
+                Some(f) => sink(pos, f)?,
+                None => return Ok(dec.finished_ok()),
+            }
+        }
+        Ok(true) // everything requested is out; Drop stops ffmpeg
+    }
+
+    /// Direct NVDEC H.264 -> NV12 -> GPU RGB24, only for the requested frames.
+    fn decode_each_nvdec(
+        &mut self,
+        path: &str,
+        positions: &[u64],
+        deadline: Option<Instant>,
+        sink: &mut dyn FnMut(u64, Frame) -> MediaResult<()>,
+    ) -> MediaResult<()> {
         use media_core::frame::FrameInfo;
         use media_processing::ColorMatrix;
 
         let meta = self.cache.get(path)?;
         let cs = color_space_of(&meta);
-        let _w = meta.width as usize;
-        let _h = meta.height as usize;
 
         // Determine color matrix for NV12→RGB24 conversion.
         let (matrix, range) = match cs {
             ColorSpace::Bt709 { range } => (ColorMatrix::Bt709, range),
+            // yuvj420p from phones and action cameras is full range without bt709
+            ColorSpace::Default if meta.color_range == "pc" => {
+                (ColorMatrix::Bt601, ColorRange::Full)
+            }
             ColorSpace::Default => (ColorMatrix::Bt601, ColorRange::Limited),
         };
 
@@ -233,92 +264,36 @@ impl Engine {
             chroma[1] as i32, // bu (U->B)
         ];
 
-        // Decode via NVDEC.
-        let is_hevc =
-            meta.codec.eq_ignore_ascii_case("hevc") || meta.codec.eq_ignore_ascii_case("h265");
-        let is_av1 =
-            meta.codec.eq_ignore_ascii_case("av01") || meta.codec.eq_ignore_ascii_case("av1");
-        let (sw, sh, nv12_frames) = if is_av1 {
-            let (aw, ah, raw_frames) = media_av1::decode_av1_dav1d(path)?;
-            // Convert YUV420p planar to NV12
-            let converted: Vec<(u32, Vec<u8>)> = raw_frames
-                .into_iter()
-                .map(|(_fw, _fh, yuv)| {
-                    let pitch = _fw;
-                    let h_us = _fh as usize;
-                    let w_us = _fw as usize;
-                    let y_size = pitch as usize * h_us;
-                    let mut nv12 = Vec::with_capacity(y_size * 3 / 2);
-                    nv12.extend_from_slice(&yuv[..y_size]);
-                    let u_off = y_size;
-                    let v_off = y_size + (pitch as usize) * (h_us / 2);
-                    for row in 0..h_us / 2 {
-                        for col in 0..w_us / 2 {
-                            nv12.push(yuv[u_off + row * pitch as usize + col]);
-                            nv12.push(yuv[v_off + row * pitch as usize + col]);
-                        }
-                    }
-                    (pitch, nv12)
-                })
-                .collect();
-            (aw, ah, converted)
-        } else if is_hevc {
-            media_nvdec::decode_hevc_nvdec_multigpu(path)?
-        } else {
-            media_nvdec::decode_h264_nvdec_multigpu(path)?
-        };
-
-        let sw = sw as usize;
-        let sh = sh as usize;
-
-        // Fail closed: NVDEC width must be divisible by 16 for the GPU kernel.
-        if sw % 16 != 0 || sh % 2 != 0 {
-            return Err(media_core::error::MediaError::UnsupportedPixelFormat(
-                format!("NVDEC RGB24 requires width%16==0 and even height, got {sw}x{sh}"),
-            ));
-        }
-
-        let max_pos = *positions.last().unwrap() as usize;
-        if max_pos >= nv12_frames.len() {
-            // Not enough frames decoded — signal incomplete, caller falls back.
-            return Err(media_core::error::MediaError::InternalError(format!(
-                "NVDEC decoded {} frames but need position {}",
-                nv12_frames.len(),
-                max_pos
-            )));
-        }
-
-        let mut frames = Vec::with_capacity(positions.len());
-        let mut status = media_core::error::DecodeStatus::Ok;
-
-        for &pos in positions {
-            let idx = pos as usize;
-            if idx >= nv12_frames.len() {
-                status = media_core::error::DecodeStatus::Incomplete;
-                break;
+        media_nvdec::decode_h264_nvdec_select(path, positions, deadline, &mut |nv| {
+            // Fail closed: the kernel needs width%16==0, and callers reshape by
+            // the probed size, so cropped streams go through ffmpeg.
+            if nv.width % 16 != 0
+                || nv.height % 2 != 0
+                || (nv.width, nv.height) != (meta.width, meta.height)
+            {
+                return Err(MediaError::UnsupportedPixelFormat(format!(
+                    "NVDEC RGB24: surface {}x{} vs stream {}x{}",
+                    nv.width, nv.height, meta.width, meta.height
+                )));
             }
-            let (pitch, nv12) = &nv12_frames[idx];
-            // GPU NV12→RGB24 conversion — use NVDEC surface pitch, not width.
-            let rgb = media_cuda::nv12_to_rgb24_pitched(nv12, sw, sh, *pitch as usize, coeffs)?;
-
+            let rgb = media_cuda::nv12_to_rgb24_pitched(
+                nv.nv12,
+                nv.width as usize,
+                nv.height as usize,
+                nv.pitch as usize,
+                coeffs,
+            )?;
             let info = FrameInfo {
-                index: pos,
-                pts: Some(pos as i64),
+                index: nv.rank as u64,
+                pts: Some(nv.rank as i64),
                 duration: None,
-                width: sw as u32,
-                height: sh as u32,
+                width: nv.width,
+                height: nv.height,
                 format: PixelFormat::Rgb24,
             };
-            frames.push(Frame::new(info, rgb));
-        }
-
-        if frames.len() < positions.len() && status == media_core::error::DecodeStatus::Ok {
-            status = media_core::error::DecodeStatus::Incomplete;
-        }
-
-        let _ = size; // letterbox is done in the Python compat layer via cv2
-
-        Ok((frames, status))
+            sink(nv.rank as u64, Frame::new(info, rgb))
+        })?;
+        Ok(())
     }
 
     /// GPU/NVDEC gray path: decode all H.264 frames via direct NVDEC (fast,
@@ -726,6 +701,83 @@ mod tests {
             meta.width,
             meta.height
         );
+    }
+
+    fn sample(name: &str) -> Option<String> {
+        [
+            format!("bench/videos/{name}"),
+            format!(r"D:\rustmedia\bench\videos\{name}"),
+        ]
+        .into_iter()
+        .find(|p| std::path::Path::new(p).exists())
+    }
+
+    /// Frames arrive once each, in display order, and decoding stops when the
+    /// sink reports an error.
+    #[test]
+    fn decode_each_streams_in_order_and_stops_on_error() {
+        for name in ["50cda54c6dada90e.mp4", "h264_sample.mp4", "hevc_sample.mp4"] {
+            let Some(path) = sample(name) else { continue };
+            let mut e = Engine::new(EngineOptions::default());
+            let want = [0u64, 3, 8, 9, 24];
+            let mut got = Vec::new();
+            let st = e
+                .decode_each(&path, &want, true, None, None, &mut |p, _| {
+                    got.push(p);
+                    Ok(())
+                })
+                .expect("decode_each");
+            assert_eq!(st, DecodeStatus::Ok, "{name}");
+            assert_eq!(got, want, "{name}");
+            let mut calls = 0;
+            let r = e.decode_each(&path, &want, true, None, None, &mut |_, _| {
+                calls += 1;
+                Err(MediaError::Cancelled("stop".into()))
+            });
+            assert!(matches!(r, Err(MediaError::Cancelled(_))), "{name}");
+            assert_eq!(calls, 1, "no fallback after a sink error: {name}");
+        }
+    }
+
+    #[test]
+    fn decode_each_honours_the_deadline() {
+        for name in ["50cda54c6dada90e.mp4", "hevc_sample.mp4"] {
+            let Some(path) = sample(name) else { continue };
+            let mut e = Engine::new(EngineOptions::default());
+            let r = e.decode_each(
+                &path,
+                &[0, 8],
+                true,
+                None,
+                Some(Duration::ZERO),
+                &mut |_, _| Ok(()),
+            );
+            assert!(matches!(r, Err(MediaError::Timeout(_))), "{name}: {r:?}");
+        }
+    }
+
+    /// The hardware route must show the same picture as the software decoder
+    /// (HEVC used to come back as garbage with status Ok).
+    #[test]
+    fn hardware_picture_matches_software() {
+        for name in ["h264_sample.mp4", "hevc_sample.mp4"] {
+            let Some(path) = sample(name) else { continue };
+            let mut e = Engine::new(EngineOptions::default());
+            let want = [0u64, 5, 11, 20];
+            let (hw, _, _) = e.decode_video(&path, &want, true, None).expect("hw");
+            let (sw, _, _) = e.decode_video(&path, &want, false, None).expect("sw");
+            assert_eq!((hw.len(), sw.len()), (4, 4), "{name}");
+            for (a, b) in hw.iter().zip(&sw) {
+                let diff: u64 = a
+                    .data
+                    .iter()
+                    .zip(&b.data)
+                    .map(|(x, y)| x.abs_diff(*y) as u64)
+                    .sum();
+                let mean = diff as f64 / a.data.len() as f64;
+                assert!(mean < 3.0, "{name}: mean abs diff {mean}");
+            }
+        }
     }
 
     /// NVDEC hwaccel decode_video on HEVC — exercises the GPU NV12→RGB24 path.

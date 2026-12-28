@@ -123,8 +123,8 @@ fn load() -> &'static MediaResult<Cuda> {
                     "cuCtxSetCurrent".into(),
                 ));
             }
-            let ptx = std::fs::read(env!("RUSTMEDIA_PTX"))
-                .map_err(|e| MediaError::DecoderUnavailable(format!("PTX read: {e}")))?;
+            // Embedded: the build directory does not exist on the user's machine.
+            let ptx = include_bytes!(env!("RUSTMEDIA_PTX")).to_vec();
             let mut module: *mut c_void = std::ptr::null_mut();
             let lrc = module_load_data(&mut module, ptx.as_ptr() as *const c_void);
             if lrc != 0 {
@@ -133,6 +133,11 @@ fn load() -> &'static MediaResult<Cuda> {
                     "cuModuleLoadData rc={lrc}"
                 )));
             }
+            // cuCtxCreate leaves the new context current. Hand the thread back to
+            // its owner (PyTorch in the same process fails with "invalid device
+            // context" otherwise); every call here enters the context explicitly.
+            let mut popped: *mut c_void = std::ptr::null_mut();
+            ctx_pop(&mut popped);
             Ok(Cuda {
                 _cu: cu,
                 cu_init,
@@ -323,13 +328,26 @@ pub fn nv12_to_rgb24_pitched(
             params.as_mut_ptr(),
             std::ptr::null_mut(),
         );
-        assert_eq!(rc, 0, "cuLaunchKernel rgb24_pitched: {rc}");
-        (c.ctx_sync)();
-        let mut rgb = vec![0u8; rgb_size];
-        (c.memcpy_dtoh)(rgb.as_mut_ptr() as *mut c_void, d_rgb, rgb_size);
+        let mut rgb: Vec<u8> = Vec::new();
+        let res = if rc != 0 {
+            Err(MediaError::InternalError(format!(
+                "cuLaunchKernel rgb24_pitched: {rc}"
+            )))
+        } else if rgb.try_reserve_exact(rgb_size).is_err() {
+            Err(MediaError::CpuOutOfMemory {
+                requested: rgb_size as u64,
+            })
+        } else {
+            (c.ctx_sync)();
+            rgb.resize(rgb_size, 0);
+            match (c.memcpy_dtoh)(rgb.as_mut_ptr() as *mut c_void, d_rgb, rgb_size) {
+                0 => Ok(rgb),
+                rc => Err(MediaError::InternalError(format!("rgb24 memcpy_dtoh: {rc}"))),
+            }
+        };
         (c.free)(d_nv12);
         (c.free)(d_rgb);
-        Ok(rgb)
+        res
     }
 }
 

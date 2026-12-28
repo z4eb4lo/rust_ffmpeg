@@ -228,13 +228,13 @@ impl Sps {
 
         if use_ref_pic_sets {
             let num_st_ref_pic_sets = br.ue();
-            for i in 0..num_st_ref_pic_sets {
+            for i in 0..num_st_ref_pic_sets.min(64) {
                 skip_st_ref_pic_set(&mut br, i);
             }
         }
 
         // Long-term reference pictures
-        for _ in 0..num_lt_refs {
+        for _ in 0..num_lt_refs.min(32) {
             let _lt_frame_num = br.ue();
             // no pred_layer_id for single layer
             let _original_idc = br.u1(); // long_term_reference_poc_flag (actually: abs_poc or delta)
@@ -329,7 +329,7 @@ fn skip_st_ref_pic_set(br: &mut BitReader, idx: u32) {
     let _ = inter_layer;
     let num_negative = br.ue();
     let num_positive = br.ue();
-    for _ in 0..(num_negative + num_positive) {
+    for _ in 0..num_negative.saturating_add(num_positive).min(32) {
         let _delta_poc = br.se();
         let _lt = br.u1();
         // pred_layer_id if multi-layer
@@ -498,24 +498,24 @@ pub fn parse_slice_header(nal: &[u8], sps: &Sps, _pps: &Pps) -> MediaResult<Slic
         // short_term_ref_pic_sets from st_ref_pic_set if use_ref_pic_sets
         if sps.use_ref_pic_sets {
             // read the set indices for L0
-            for _ in 0..sh.num_ref_idx_l0 {
+            for _ in 0..sh.num_ref_idx_l0.min(32) {
                 let _ = br.ue(); // st_ref_pic_idx or negative_poc
             }
             if sh.slice_type == 1 {
-                for _ in 0..sh.num_ref_idx_l1 {
+                for _ in 0..sh.num_ref_idx_l1.min(32) {
                     let _ = br.ue();
                 }
             }
         }
         // long_term_ref_pics
         if sps.num_lt_refs > 0 {
-            for _ in 0..sh.num_ref_idx_l0 {
+            for _ in 0..sh.num_ref_idx_l0.min(32) {
                 if br.u1() == 1 {
                     let _ = br.u(sps.log2_max_poc_lsb); // long_term_poc_lsb
                 }
             }
             if sh.slice_type == 1 {
-                for _ in 0..sh.num_ref_idx_l1 {
+                for _ in 0..sh.num_ref_idx_l1.min(32) {
                     if br.u1() == 1 {
                         let _ = br.u(sps.log2_max_poc_lsb);
                     }
@@ -532,7 +532,7 @@ fn skip_ref_pic_list_mod(br: &mut BitReader, _num_st_refs: u32) {
     if mlp == 1 {
         loop {
             let op = br.ue();
-            if op == 3 {
+            if op == 3 || br.eof() {
                 break;
             }
             let _ = br.ue(); // abs_diff or lt_idx
@@ -613,6 +613,22 @@ impl Dpb {
             while self.short_refs.len() > max_refs {
                 self.short_refs.remove(0);
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod termination_tests {
+    use super::*;
+
+    /// Past the end of data the reader yields zeros forever; the list-modification
+    /// loop waits for op == 3 and used to spin at 100% CPU on real HEVC files.
+    #[test]
+    fn ref_list_modification_terminates_past_end_of_data() {
+        for data in [&[0x80u8][..], &[0x80, 0, 0, 0], &[0xff; 3]] {
+            let mut br = BitReader::new(data);
+            skip_ref_pic_list_mod(&mut br, 0);
+            assert!(br.bit < 4096);
         }
     }
 }

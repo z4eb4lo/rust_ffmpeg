@@ -99,6 +99,14 @@ class Engine:
             frames = [_letterbox_cv2(f, path, size) for f in frames]
         return frames, list(actual), status
 
+    def decode_each(self, path, positions, on_frame, hwaccel=True, timeout=None) -> str:
+        """Streaming decode: on_frame(position, rgb24_bytes) once per frame, in
+        display order, without accumulating frames. Returns the status string;
+        raises TimeoutError after `timeout` seconds."""
+        return self._e.decode_each(
+            str(path), list(positions), on_frame, hwaccel=hwaccel, timeout=timeout
+        )
+
     def load_gray_frames(
         self, path, fps: float = 5.0, max_frames: int = 400, w: int = 320, h: int = 180
     ) -> bytes:

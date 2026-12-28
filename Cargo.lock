@@ -53,7 +53,7 @@ dependencies = [
 
 [[package]]
 name = "media-av1"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libloading",
  "media-core",
@@ -62,7 +62,7 @@ dependencies = [
 
 [[package]]
 name = "media-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "media-core",
  "serde_json",
@@ -70,14 +70,14 @@ dependencies = [
 
 [[package]]
 name = "media-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "media-cuda"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libloading",
  "media-core",
@@ -86,7 +86,7 @@ dependencies = [
 
 [[package]]
 name = "media-decode"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "media-core",
  "serde_json",
@@ -94,7 +94,7 @@ dependencies = [
 
 [[package]]
 name = "media-demux"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "media-core",
  "serde_json",
@@ -102,7 +102,7 @@ dependencies = [
 
 [[package]]
 name = "media-nvdec"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libloading",
  "media-core",
@@ -111,7 +111,7 @@ dependencies = [
 
 [[package]]
 name = "media-pipeline"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "media-av1",
  "media-core",
@@ -126,7 +126,7 @@ dependencies = [
 
 [[package]]
 name = "media-processing"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libloading",
  "media-core",
@@ -135,7 +135,7 @@ dependencies = [
 
 [[package]]
 name = "media-python"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "media-core",
  "media-decode",
